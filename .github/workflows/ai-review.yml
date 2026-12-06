@@ -53,7 +53,7 @@ jobs:
           go run ./cmd/risk -base "origin/$BASE_REF" > risk.md
           level=$(go run ./cmd/risk -base "origin/$BASE_REF" -json | python3 -c 'import json,sys; print(json.load(sys.stdin)["level"])')
           echo "level=$level" >> "$GITHUB_OUTPUT"
-      - uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452 # v1.0.278
+      - uses: anthropics/claude-code-action@79726e053e92242dd7646f03bbe761ca2a2a6aa6 # v1.0.293
         if: steps.key.outputs.present == 'true' && steps.risk.outputs.level != '0'
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
